@@ -4,17 +4,22 @@ const cors = require("cors");
 const mysql = require("mysql2/promise");
 const tf = require("@tensorflow/tfjs");
 require("dotenv").config();
+
 const app = express();
 app.use(cors());
 app.use(express.json());
+
 let db;
+
 (async () => {
   try {
     db = await mysql.createConnection({
-      host: process.env.DB_HOST || "localhost",
-      user: process.env.DB_USER || "root",
-      password: process.env.DB_PASSWORD || "",
-      database: process.env.DB_NAME || "disasterdb",
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
+      port: 25499,
+      ssl: { rejectUnauthorized: false }
     });
     console.log("✅ MySQL Connected");
   } catch (err) {
