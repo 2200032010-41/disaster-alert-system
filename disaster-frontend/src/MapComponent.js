@@ -2,6 +2,7 @@ import React from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+
 function createColoredMarker(color) {
   return L.divIcon({
     className: "custom-marker",
@@ -16,14 +17,17 @@ function createColoredMarker(color) {
     iconAnchor: [10, 10],
   });
 }
+
 const MapComponent = ({ markers = [] }) => {
   const validMarkers = markers.filter(
     (m) => m.lat !== undefined && m.lon !== undefined
   );
+
   const center =
     validMarkers.length > 0
       ? [validMarkers[0].lat, validMarkers[0].lon]
       : [20.5937, 78.9629];
+
   return (
     <MapContainer
       center={center}
@@ -38,10 +42,12 @@ const MapComponent = ({ markers = [] }) => {
         <Marker
           key={index}
           position={[marker.lat, marker.lon]}
-          icon={createColoredMarker(marker.color)} 
+          icon={createColoredMarker(marker.color)}
         >
           <Popup>
-            <strong>{marker.type} - {marker.location}</strong>
+            <strong>
+              {marker.type} - {marker.location}
+            </strong>
             <br />
             Severity: {marker.severity}
           </Popup>
@@ -50,4 +56,5 @@ const MapComponent = ({ markers = [] }) => {
     </MapContainer>
   );
 };
+
 export default MapComponent;
