@@ -1,0 +1,82 @@
+
+html, body, #root, .app {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+.header {
+  text-align: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+}
+.header h1 {
+  margin: 0 0 15px 0;
+}
+.input-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 15px; 
+  flex-wrap: wrap; 
+  position: relative;
+}
+.location-input {
+  position: relative;
+  width: 250px;
+  flex-shrink: 0; 
+}
+.input-row input {
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.input-row button {
+  padding: 10px 20px;
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.input-row button:hover {
+  background-color: darkblue;
+}
+.error {
+  color: red;
+  margin-top: 10px;
+}
+.suggestion-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  background: #fff;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0 0 4px 4px;
+  z-index: 1000;
+}
+.suggestion-box li {
+  padding: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.suggestion-box li:hover {
+  background: #f1f1f1;
+}
+.map-container {
+  flex: 1;
+  display: flex;
+}
+
+.leaflet-container {
+  flex: 1;
+}
