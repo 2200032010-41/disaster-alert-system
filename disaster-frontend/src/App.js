@@ -2,14 +2,19 @@ import React, { useState } from "react";
 import axios from "axios";
 import MapComponent from "./MapComponent";
 import "./App.css";
+
+const API_BASE = "https://disaster-alert-system-1-meqt.onrender.com";
+
 function LocationInput({ label, value, setValue }) {
   const [suggestions, setSuggestions] = useState([]);
+
   const handleChange = async (e) => {
     const text = e.target.value;
     setValue(text);
+
     if (text.length > 1) {
       try {
-        const res = await axios.get(`http://localhost:5000/suggest?q=${text}`);
+        const res = await axios.get(`${API_BASE}/suggest?q=${encodeURIComponent(text)}`);
         setSuggestions(res.data);
       } catch (err) {
         console.error("❌ Suggestion fetch failed:", err);
@@ -18,6 +23,7 @@ function LocationInput({ label, value, setValue }) {
       setSuggestions([]);
     }
   };
+
   return (
     <div className="location-input">
       <input placeholder={label} value={value} onChange={handleChange} />
@@ -39,26 +45,32 @@ function LocationInput({ label, value, setValue }) {
     </div>
   );
 }
+
 function App() {
   const [source, setSource] = useState("");
   const [destination, setDestination] = useState("");
   const [alerts, setAlerts] = useState([]);
   const [markers, setMarkers] = useState([]);
   const [distance, setDistance] = useState(null);
-  const [travelTimes, setTravelTimes] = useState(null); 
+  const [travelTimes, setTravelTimes] = useState(null);
   const [error, setError] = useState("");
+
   const fetchAlerts = async () => {
     if (!source || !destination) {
       setError("⚠️ Please enter both source and destination");
       return;
     }
+
     setError("");
+
     try {
-      const res = await axios.post("http://localhost:5000/check", {
+      const res = await axios.post(`${API_BASE}/check`, {
         source,
         destination,
       });
+
       const { alerts: disasters, distanceKm, travelTimes: times } = res.data;
+
       const allMarkers = disasters.map((d) => ({
         lat: d.lat,
         lon: d.lon,
@@ -68,9 +80,11 @@ function App() {
         severity: d.severity,
         color: d.color,
       }));
+
       setMarkers(allMarkers);
       setAlerts(disasters);
       setDistance(distanceKm ? Number(distanceKm) : null);
+
       if (times) {
         setTravelTimes({
           car: Math.round(times.car),
@@ -86,6 +100,7 @@ function App() {
       setError("❌ Failed to fetch disaster alerts. Please check backend.");
     }
   };
+
   return (
     <div className="app">
       <div className="header">
@@ -124,4 +139,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
